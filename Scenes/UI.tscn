@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bhekyu0ev6fx7"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=558786226]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=491533110]
+offset_right = 712.0
+offset_bottom = 40.0

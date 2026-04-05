@@ -1,0 +1,24 @@
+[gd_scene format=4 uid="uid://csv674s2trgt3"]
+
+[ext_resource type="Texture2D" uid="uid://cywdyw38hpx6a" path="res://Assets/Tilesets/Really Bad Grass.png" id="1_kvjmi"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r0du0"]
+texture = ExtResource("1_kvjmi")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_cm0pq"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_r0du0")
+
+[node name="TestMap" type="TileMapLayer" unique_id=1709261884]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAD+/wAAAAABAAAAAAD//wAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAMAAAABAAAAAAAEAAIAAAABAAAAAAADAAIAAAABAAAAAAADAAQAAAABAAAAAAAEAAMAAAABAAAAAAAGAAIAAAABAAAAAAAHAAIAAAABAAAAAAAHAAQAAAABAAAAAAAGAAQAAAABAAAAAAAHAAMAAAABAAAAAAAKAAAAAAABAAAAAAAKAAEAAAABAAAAAAAKAAIAAAABAAAAAAAKAAMAAAABAAAAAAAKAAQAAAABAAAAAAAJAAIAAAABAAAAAAALAAIAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_cm0pq")
