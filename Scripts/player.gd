@@ -12,7 +12,10 @@ var direction = "down"
 @onready var spawn_tiles = self.get_parent().get_node("Manager").spawn_cells
 @onready var rays = [$up, $down, $left, $right]
 
-@onready var obstacles = []
+@export var obstacles = []
+
+@export var inventory = []
+var max_inventory = 3
 
 var interact_object;
 
@@ -38,8 +41,6 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if $left.is_colliding():
-		print('nerd')
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
 		if Input.is_action_pressed("ui_up"):
 			direction = "up"

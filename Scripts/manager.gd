@@ -25,7 +25,6 @@ func load_tiles(map_node, spawn_node):
 	var spawn_tile = Vector2(spawn_cells[0])
 	var local_pos = map_node.map_to_local(spawn_tile)
 	var global_pos = to_global(local_pos)
-	print(global_pos)
 	var new_plant = plant.instantiate()
 	map_node.add_child(new_plant)
 	new_plant.position = global_pos

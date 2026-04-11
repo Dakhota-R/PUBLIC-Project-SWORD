@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b313yg2s8dxy0"]
+
+[ext_resource type="PackedScene" uid="uid://b1wjwfe22uxbi" path="res://Scenes/hotbar_slot.tscn" id="1_ersrd"]
+[ext_resource type="Script" uid="uid://b5ejwnvqin8ja" path="res://Scenes/inventory.gd" id="1_jbd0o"]
+
+[node name="Inventory" type="Control" unique_id=480432129]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_jbd0o")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1596652089]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 35
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1750837500]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="HotbarSlot" parent="VBoxContainer/HBoxContainer" unique_id=1413855402 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot2" parent="VBoxContainer/HBoxContainer" unique_id=1704069384 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot3" parent="VBoxContainer/HBoxContainer" unique_id=1421058980 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot4" parent="VBoxContainer/HBoxContainer" unique_id=46107169 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot5" parent="VBoxContainer/HBoxContainer" unique_id=6399337 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1073127488]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="HotbarSlot" parent="VBoxContainer/HBoxContainer2" unique_id=716608778 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot2" parent="VBoxContainer/HBoxContainer2" unique_id=1034729199 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot3" parent="VBoxContainer/HBoxContainer2" unique_id=274989242 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot4" parent="VBoxContainer/HBoxContainer2" unique_id=1072093650 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot5" parent="VBoxContainer/HBoxContainer2" unique_id=1020697764 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=353638135]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="HotbarSlot" parent="VBoxContainer/HBoxContainer3" unique_id=1651143626 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot2" parent="VBoxContainer/HBoxContainer3" unique_id=1649901871 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot3" parent="VBoxContainer/HBoxContainer3" unique_id=550858839 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot4" parent="VBoxContainer/HBoxContainer3" unique_id=220560461 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="HotbarSlot5" parent="VBoxContainer/HBoxContainer3" unique_id=57500881 instance=ExtResource("1_ersrd")]
+layout_mode = 2

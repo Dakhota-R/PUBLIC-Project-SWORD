@@ -113,24 +113,24 @@ shape = SubResource("RectangleShape2D_uu6xs")
 
 [node name="up" type="RayCast2D" parent="." unique_id=725604538]
 position = Vector2(0, -8)
-target_position = Vector2(0, -16)
+target_position = Vector2(0, -24)
 collision_mask = 2
 hit_from_inside = true
 
 [node name="down" type="RayCast2D" parent="." unique_id=698343922]
 position = Vector2(0, 8)
-target_position = Vector2(0, 16)
+target_position = Vector2(0, 24)
 collision_mask = 2
 hit_from_inside = true
 
 [node name="right" type="RayCast2D" parent="." unique_id=905260852]
 position = Vector2(8, 0)
-target_position = Vector2(16, 0)
+target_position = Vector2(24, 0)
 collision_mask = 2
 hit_from_inside = true
 
 [node name="left" type="RayCast2D" parent="." unique_id=1886753119]
 position = Vector2(-8, 0)
-target_position = Vector2(-16, 0)
+target_position = Vector2(-24, 0)
 collision_mask = 2
 hit_from_inside = true

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bbgmes8g5vypb"]
+
+[node name="StackSize" type="Panel" unique_id=1033240266]
+
+[node name="Label" type="Label" parent="." unique_id=1523258150]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 31.0
+offset_bottom = 59.0
+text = "99
+"

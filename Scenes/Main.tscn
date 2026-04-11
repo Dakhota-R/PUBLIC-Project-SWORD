@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://b7mrpyo0ehel5" path="res://Assets/Tilesets/test tile.png" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://c0tt5mw5n5erm" path="res://Scripts/manager.gd" id="3_v1gob"]
 [ext_resource type="PackedScene" uid="uid://erc0negoyrdy" path="res://Scenes/Player.tscn" id="4_jw32o"]
+[ext_resource type="PackedScene" uid="uid://bhekyu0ev6fx7" path="res://Scenes/UI.tscn" id="5_pbw6q"]
+[ext_resource type="PackedScene" uid="uid://b313yg2s8dxy0" path="res://Scenes/Inventory.tscn" id="6_v1gob"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cm0pq"]
 texture = ExtResource("2_pbw6q")
@@ -22,7 +24,7 @@ sources/0 = SubResource("TileSetAtlasSource_cm0pq")
 
 [node name="TestSpawn" type="TileMapLayer" parent="MapHolder" unique_id=2042722971]
 visible = false
-tile_map_data = PackedByteArray(0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+tile_map_data = PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_fos0i")
 
 [node name="Manager" type="Node2D" parent="." unique_id=1460464047]
@@ -31,3 +33,7 @@ script = ExtResource("3_v1gob")
 [node name="Player" parent="." unique_id=1544741940 instance=ExtResource("4_jw32o")]
 position = Vector2(16, 16)
 up_direction = Vector2(0, 1)
+
+[node name="Hotbar" parent="." unique_id=558786226 instance=ExtResource("5_pbw6q")]
+
+[node name="Inventory" parent="." unique_id=480432129 instance=ExtResource("6_v1gob")]
