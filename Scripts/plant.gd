@@ -9,26 +9,30 @@ extends StaticBody2D
 @onready var cells = get_tree().root.get_node("MainScene/Manager").map_cells
 @onready var spawn_tiles = get_tree().root.get_node("MainScene/Manager").spawn_cells
 
+var max_stage = 0
+var plant_type = ""
+
 func _ready():
 	# get map and spawn node
 	map_node = get_tree().root.get_node("MainScene/MapHolder").get_child(0)
-	spawn_node = get_tree().root.get_node("MainScene/MapHolder").get_child(1)
-	sprite.set_frame(stage) 
+	spawn_node = get_tree().root.get_node("MainScene/MapHolder").get_child(1) 
+	sprite.play(plant_type)
+	max_stage = sprite.sprite_frames.get_frame_count(plant_type)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	
 	sprite.set_frame(stage)
 
 func grow():
-	if stage <= 2:
+	if stage < max_stage:
 		stage += 1
 		
-	if stage == 3:
+	if stage == max_stage:
 		print("drop loot")
 		drop()
 		stage = 0
 	
 func drop():
-	
 	var spawn_tile = Vector2(spawn_tiles[0])
 	var new_position = Vector2(spawn_tile.x, spawn_tile.y + 1)
 	var local_pos = map_node.map_to_local(new_position)
@@ -37,6 +41,7 @@ func drop():
 	new_plant.position.y = new_plant.position.y - 5
 	new_plant.item_name = "Item 1"
 	new_plant.stackable = true
+	new_plant.id = 0
 	map_node.add_child(new_plant)
 	
 
@@ -44,4 +49,4 @@ func drop():
 	
 func interact():
 	grow()
-	print(stage)
+	#print(stage)

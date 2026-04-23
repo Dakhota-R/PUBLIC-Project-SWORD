@@ -15,7 +15,7 @@ var direction = "down"
 @export var obstacles = []
 
 @export var inventory = []
-var max_inventory = 3
+@export var max_inventory = 3
 
 var interact_object;
 
@@ -26,7 +26,7 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Interact"):
-		print("Interact pressed...")
+		#print("Interact pressed...")
 		if $up.is_colliding() and direction == "up":
 			interact_object = $up.get_collider()
 		if $left.is_colliding() and direction == "left":

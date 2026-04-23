@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fmr2vmnm66oq"
-path="res://.godot/imported/Sword.png-08089c64f5197c83bc8e8b29dc42b224.ctex"
+uid="uid://clc2iscdhwhfy"
+path="res://.godot/imported/Battery Item.png-e694c8cb5f8bf6bcedff6ab54b742a3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Sword.png"
-dest_files=["res://.godot/imported/Sword.png-08089c64f5197c83bc8e8b29dc42b224.ctex"]
+source_file="res://Assets/Sprites/Items/Battery Item.png"
+dest_files=["res://.godot/imported/Battery Item.png-e694c8cb5f8bf6bcedff6ab54b742a3f.ctex"]
 
 [params]
 

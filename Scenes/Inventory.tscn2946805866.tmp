@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b313yg2s8dxy0"]
+
+[ext_resource type="PackedScene" uid="uid://b1wjwfe22uxbi" path="res://Scenes/InventorySlot.tscn" id="1_ersrd"]
+[ext_resource type="Script" uid="uid://b5ejwnvqin8ja" path="res://Scripts/inventory.gd" id="1_jbd0o"]
+
+[node name="Inventory" type="CanvasLayer" unique_id=482491854]
+layer = 2
+script = ExtResource("1_jbd0o")
+
+[node name="HotbarCopy" type="GridContainer" parent="." unique_id=257557824]
+offset_left = 234.0
+offset_top = 258.0
+offset_right = 724.0
+offset_bottom = 328.0
+theme_override_constants/h_separation = 35
+theme_override_constants/v_separation = 35
+columns = 5
+
+[node name="InventorySlot" parent="HotbarCopy" unique_id=1239454321 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot2" parent="HotbarCopy" unique_id=41573592 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot3" parent="HotbarCopy" unique_id=1312337309 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot4" parent="HotbarCopy" unique_id=1189160482 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot5" parent="HotbarCopy" unique_id=1911273525 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot6" parent="HotbarCopy" unique_id=1413855402 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot7" parent="HotbarCopy" unique_id=1633120584 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot8" parent="HotbarCopy" unique_id=1363744799 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot9" parent="HotbarCopy" unique_id=534580968 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot10" parent="HotbarCopy" unique_id=1976134531 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot11" parent="HotbarCopy" unique_id=1551836840 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot12" parent="HotbarCopy" unique_id=401614537 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot13" parent="HotbarCopy" unique_id=872801840 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot14" parent="HotbarCopy" unique_id=2122779912 instance=ExtResource("1_ersrd")]
+layout_mode = 2
+
+[node name="InventorySlot15" parent="HotbarCopy" unique_id=2042725746 instance=ExtResource("1_ersrd")]
+layout_mode = 2

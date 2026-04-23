@@ -2,9 +2,26 @@
 
 [ext_resource type="Script" uid="uid://b66le6vu54yna" path="res://Scripts/plant.gd" id="1_mb61i"]
 [ext_resource type="Texture2D" uid="uid://eaful2hcym4u" path="res://Assets/Animations/High Quality Image of a Plant.png" id="2_cqbml"]
+[ext_resource type="Texture2D" uid="uid://clw2u4fhvq01d" path="res://Assets/Animations/Crops/Battery Plant.png" id="2_f65rf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pgwxn"]
 size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lctim"]
+atlas = ExtResource("2_f65rf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2coa"]
+atlas = ExtResource("2_f65rf")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrxo4"]
+atlas = ExtResource("2_f65rf")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tampw"]
+atlas = ExtResource("2_f65rf")
+region = Rect2(32, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pgwxn"]
 atlas = ExtResource("2_cqbml")
@@ -22,6 +39,23 @@ region = Rect2(0, 32, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_lctim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2coa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrxo4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tampw")
+}],
+"loop": true,
+"name": &"Battery Plant",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_pgwxn")
 }, {
 "duration": 1.0,
@@ -31,12 +65,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_kst5n")
 }],
 "loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": true,
-"name": &"new_animation",
+"name": &"Default Plant",
 "speed": 5.0
 }]
 
@@ -50,4 +79,7 @@ shape = SubResource("RectangleShape2D_pgwxn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1755607643]
 y_sort_enabled = true
+texture_filter = 3
+position = Vector2(0, 5)
 sprite_frames = SubResource("SpriteFrames_u4p2t")
+animation = &"Default Plant"
