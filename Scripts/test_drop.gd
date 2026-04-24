@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-@onready var player = get_tree().root.get_node("MainScene/Player")
+@onready var player = get_tree().get_first_node_in_group("Player")
 @onready var inventory_slots = get_tree().get_nodes_in_group("InventorySlots")
 @onready var inventory_group = get_tree().get_nodes_in_group("Inventory")
 

@@ -16,6 +16,7 @@ var items_csv_file = "res://Gamedata/ItemData.csv"
 @export var items_data_array = []
 
 func _ready() -> void:
+	add_to_group("Manager")
 	crops_data_array = load_csv_as_array(crops_csv_file)
 	items_data_array = load_csv_as_array(items_csv_file)
 	# get map and spawn node
@@ -41,6 +42,7 @@ func load_tiles(map_node, spawn_node):
 	var new_plant = plant.instantiate()
 	
 	#set plant properties
+	new_plant.z_index = 1
 	new_plant.position = global_pos
 	new_plant.position.y = new_plant.position.y - 5
 	new_plant.plant_type = "Battery Plant"

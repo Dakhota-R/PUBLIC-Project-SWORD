@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cm4tqf87bjrag"]
+
+[ext_resource type="Texture2D" uid="uid://c0fvl6fhccjot" path="res://Assets/Sprites/Door.png" id="1_ub28i"]
+
+[node name="DoorNode" type="Node2D" unique_id=102844454]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=511824438]
+y_sort_enabled = true
+texture_filter = 3
+texture = ExtResource("1_ub28i")

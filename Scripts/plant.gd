@@ -24,7 +24,7 @@ func _process(_delta: float) -> void:
 	sprite.set_frame(stage)
 
 func grow():
-	if stage < max_stage:
+	if stage < max_stage: 
 		stage += 1
 		
 	if stage == max_stage:
@@ -36,13 +36,14 @@ func drop():
 	var spawn_tile = Vector2(spawn_tiles[0])
 	var new_position = Vector2(spawn_tile.x, spawn_tile.y + 1)
 	var local_pos = map_node.map_to_local(new_position)
-	var new_plant = test_drop.instantiate()
-	new_plant.position = local_pos
-	new_plant.position.y = new_plant.position.y - 5
-	new_plant.item_name = "Item 1"
-	new_plant.stackable = true
-	new_plant.id = 0
-	map_node.add_child(new_plant)
+	var new_item = test_drop.instantiate()
+	new_item.position = local_pos
+	new_item.position.y = new_item.position.y - 5
+	new_item.item_name = "Item 1"
+	new_item.stackable = true
+	new_item.z_index = 1
+	new_item.id = 0
+	map_node.add_child(new_item)
 	
 
 	

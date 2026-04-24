@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+# Control D selects instances of the same variable
 const tile_size: Vector2 = Vector2(32,32)
 var sprite_node_pos_tween: Tween
 
@@ -8,8 +8,8 @@ var offset = Vector2(0,8)
 var direction = "down"
 
 #@onready var tile_map = $"../TileMapLayer"
-@onready var cells = self.get_parent().get_node("Manager").map_cells
-@onready var spawn_tiles = self.get_parent().get_node("Manager").spawn_cells
+@onready var cells = get_tree().get_first_node_in_group("Manager").map_cells
+@onready var spawn_tiles = get_tree().get_first_node_in_group("Manager").spawn_cells
 @onready var rays = [$up, $down, $left, $right]
 
 @export var obstacles = []
@@ -20,6 +20,7 @@ var direction = "down"
 var interact_object;
 
 func _ready() -> void:
+	add_to_group("Player")
 	for tile in spawn_tiles:
 		obstacles.append(tile)
 	#print(obstacles)

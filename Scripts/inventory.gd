@@ -1,8 +1,8 @@
 extends CanvasLayer
 
 @onready var inventory_slots = get_child(0).get_children()
-@onready var player_inventory = get_tree().root.get_node("MainScene/Player").inventory
-@onready var items_data = get_tree().root.get_node("MainScene/Manager").items_data_array
+@onready var player_inventory = get_tree().get_first_node_in_group("Player").inventory
+@onready var items_data = get_tree().get_first_node_in_group("Manager").items_data_array
 
 @onready var battery_sprite = preload("res://Assets/Sprites/Items/Battery Item.png")
 

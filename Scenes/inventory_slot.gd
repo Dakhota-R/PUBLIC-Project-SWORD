@@ -2,9 +2,9 @@ extends Control
 
 @onready var inv_row = get_parent()
 @onready var inv_index = self.get_index()
-@onready var player = get_tree().root.get_node("MainScene/Player")
+@onready var player = get_tree().get_first_node_in_group("Player")
 @onready var ItemSprite = get_node("ItemContainer/ItemSprite")
-@onready var items_data = get_tree().root.get_node("MainScene/Manager").items_data_array
+@onready var items_data = get_tree().get_first_node_in_group("Manager").items_data_array
 
 @export var item : Dictionary;
 
