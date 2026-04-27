@@ -35,7 +35,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAE
 [node name="DoorNode" parent="MapHolder/ActiveMap" unique_id=102844454 instance=ExtResource("7_jw32o")]
 z_index = 1
 y_sort_enabled = false
-position = Vector2(78, 53)
+position = Vector2(144, -11)
 
 [node name="Player" parent="MapHolder/ActiveMap" unique_id=1544741940 instance=ExtResource("4_jw32o")]
 z_index = 1
@@ -44,7 +44,6 @@ position = Vector2(16, 16)
 up_direction = Vector2(0, 1)
 
 [node name="SpawnTiles" type="TileMapLayer" parent="MapHolder" unique_id=2042722971]
-visible = false
 tile_map_data = PackedByteArray("AAABAAIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_fos0i")
 

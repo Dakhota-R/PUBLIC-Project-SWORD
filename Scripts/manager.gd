@@ -32,7 +32,7 @@ func load_tiles(map_node, spawn_node):
 	
 	for cell in spawn_cells:
 		var data = spawn_node.get_cell_tile_data(cell).get_custom_data("spawn_object")
-		#print(data)
+		print(spawn_cells)
 		
 	
 	#get spawn tile, for now its the only one in array
