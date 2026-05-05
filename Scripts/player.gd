@@ -17,6 +17,7 @@ var direction = "down"
 @export var inventory = []
 @export var max_inventory = 3
 
+var inventory_open = false
 var interact_object;
 
 func _ready() -> void:
@@ -25,7 +26,7 @@ func _ready() -> void:
 		obstacles.append(tile)
 	
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("Interact"):
+	if Input.is_action_just_released("mouse_left") or Input.is_action_just_pressed("Interact"):
 		if $up.is_colliding() and direction == "up":
 			interact_object = $up.get_collider()
 		if $left.is_colliding() and direction == "left":
@@ -40,6 +41,9 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if inventory_open:
+		$AnimatedSprite2D.frame = 0
+		return
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
 		if Input.is_action_pressed("ui_up"):
 			direction = "up"

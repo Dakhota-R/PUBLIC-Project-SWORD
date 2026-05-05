@@ -3,15 +3,42 @@ extends CanvasLayer
 @onready var inventory_slots = get_child(0).get_children()
 @onready var player_inventory = get_tree().get_first_node_in_group("Player").inventory
 @onready var items_data = get_tree().get_first_node_in_group("Manager").items_data_array
+@onready var inventory_node = get_tree().root.get_node("MainScene/Inventory")
 
-@onready var battery_sprite = preload("res://Assets/Sprites/Items/Battery Item.png")
+@onready var background_sprite = preload("res://Assets/Sprites/Inventory_slot_unhovered.png")
+@onready var hovered_background_sprite = preload("res://Assets/Sprites/inventory_slot_hovered.png")
+
+@onready var current_hover : int = 0;
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_inventory"):
 		toggle_inventory()
+	
+	if self.visible:
+		if Input.is_action_just_released("scroll_wheel_down"):
+			print('hit')
+			if current_hover < 4:
+				current_hover += 1
+		if Input.is_action_just_pressed("scroll_wheel_up"):
+			if current_hover > 0:
+				current_hover -= 1
+		update_hover()
 		
 func _ready() -> void:
 	add_to_group("Inventory")
+	update_hover()
 
 func toggle_inventory():
 	self.visible = !self.visible
+	
+func update_hover():
+	for i in range(inventory_slots.size()):
+		var slot = inventory_slots[i]
+		if i != current_hover:
+			inventory_slots[i].get_child(0).texture = background_sprite
+		elif i == current_hover:
+			inventory_slots[i].get_child(0).texture = hovered_background_sprite
+		set_inventory_hover()
+			
+func set_inventory_hover():
+	inventory_node.current_hover = current_hover

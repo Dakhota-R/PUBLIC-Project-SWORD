@@ -9,16 +9,12 @@ extends Control
 
 @export var item : Dictionary;
 
+@export var hovered : bool = false;
+
 var row_index : int;
 
 func _ready() -> void:	
 	add_to_group("InventorySlots")
-	if inv_row.name == "HotbarCopy":
-		row_index = 0
-	elif inv_row.name == "InvRow2":
-		row_index = 1
-	elif inv_row.name == "InvRow3":
-		row_index = 2
 
 func set_inventory_slot():
 	if len(player.inventory) >= inv_index + 1:
@@ -26,3 +22,6 @@ func set_inventory_slot():
 		ItemSprite.texture = load(items_data[item.id].Sprite_Path)
 		if item.stacksize > 1:
 			stack_label.text = str(item.stacksize)
+
+func mouse_hover():
+	pass
