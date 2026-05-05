@@ -5,6 +5,7 @@ extends Control
 @onready var player = get_tree().get_first_node_in_group("Player")
 @onready var ItemSprite = get_node("ItemContainer/ItemSprite")
 @onready var items_data = get_tree().get_first_node_in_group("Manager").items_data_array
+@onready var stack_label = get_node("StackSize/Label")
 
 @export var item : Dictionary;
 
@@ -18,15 +19,10 @@ func _ready() -> void:
 		row_index = 1
 	elif inv_row.name == "InvRow3":
 		row_index = 2
-		
-func _process(delta: float) -> void:
-	pass
 
 func set_inventory_slot():
 	if len(player.inventory) >= inv_index + 1:
 		item = player.inventory[inv_index]
-	
-	#if item.slot == 0 || item.slot <5:
-		#print('hit')
-	
-	#print(item)
+		ItemSprite.texture = load(items_data[item.id].Sprite_Path)
+		if item.stacksize > 1:
+			stack_label.text = str(item.stacksize)

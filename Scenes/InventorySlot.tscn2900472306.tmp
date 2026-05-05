@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b1wjwfe22uxbi"]
+
+[ext_resource type="Script" uid="uid://c7sfssht0inyk" path="res://Scenes/inventory_slot.gd" id="1_8bubk"]
+[ext_resource type="Texture2D" uid="uid://m7ub5xkeeec6" path="res://Assets/Sprites/test_slot.png" id="2_ixqpn"]
+[ext_resource type="PackedScene" uid="uid://bbgmes8g5vypb" path="res://Scenes/StackSize.tscn" id="3_hbm7r"]
+
+[node name="InventorySlot" type="Control" unique_id=1413855402]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1120.0
+offset_bottom = -616.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8bubk")
+
+[node name="BoxSprite" type="Sprite2D" parent="." unique_id=447483227]
+position = Vector2(16, 16)
+texture = ExtResource("2_ixqpn")
+
+[node name="ItemContainer" type="CenterContainer" parent="." unique_id=2146942459]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = -31.0
+offset_bottom = -30.0
+
+[node name="ItemSprite" type="TextureRect" parent="ItemContainer" unique_id=1769525620]
+layout_mode = 2
+
+[node name="StackSize" parent="." unique_id=1033240266 instance=ExtResource("3_hbm7r")]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 3.0
+offset_right = -5.0
+offset_bottom = 3.0

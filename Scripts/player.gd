@@ -23,11 +23,9 @@ func _ready() -> void:
 	add_to_group("Player")
 	for tile in spawn_tiles:
 		obstacles.append(tile)
-	#print(obstacles)
 	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Interact"):
-		#print("Interact pressed...")
 		if $up.is_colliding() and direction == "up":
 			interact_object = $up.get_collider()
 		if $left.is_colliding() and direction == "left":
@@ -95,7 +93,6 @@ func _physics_process(delta: float) -> void:
 				$AnimatedSprite2D.flip_h = false
 				$AnimatedSprite2D.frame = 0
 		else:
-			#$AnimatedSprite2D.play("Idle")
 			$AnimatedSprite2D.frame = 0
 			pass
 			
@@ -115,7 +112,6 @@ func _tile_test():
 func _check_can_move(input_position):
 	var next_pos = ((Vector2i(self.position)-Vector2i(16,16))/32) + input_position
 	if (!cells.has(next_pos) || obstacles.has(next_pos)) && not god_mode:
-		#$AnimatedSprite2D.play("Idle")
 		return false
 	return true
 		

@@ -9,9 +9,7 @@ extends StaticBody2D
 @onready var stack_size : int;
 @onready var slot : int; 
 @onready var id : int;
-
-# write this script so that it appends items if theyre found instead of not working
-
+@onready var sprite_path : String;
 
 func _ready():
 	pass
@@ -23,7 +21,8 @@ func create_item_dict():
 		"max_stack": 1 if !"stackable" else 3,
 		"stacksize": 1,
 		"slot": slot,
-		"id": id
+		"id": id,
+		"sprite_path": sprite_path
 	}
 	return item_dict
 	
@@ -31,7 +30,6 @@ func check_player_inventory(new_item: Dictionary):
 	var found_items = []
 	if !player.inventory:
 		return false
-	#check if item in inventory)
 	for inventory_item in player.inventory:
 		if (inventory_item["item_name"] == new_item["item_name"]):
 			found_items.append(inventory_item)
@@ -51,12 +49,8 @@ func check_player_inventory(new_item: Dictionary):
 func update_inventory():
 	for slot in inventory_slots:
 		slot.set_inventory_slot()
-	for inventory in inventory_group:
-		inventory.update_inventory()
 			
 func add_to_inventory(found_item, new_item):
-	# need to change this to return an array of found items
-	# with all matches of the item	
 	if len(player.inventory) < 15:
 		if found_item:
 			if !found_item["stackable"] || found_item["stacksize"] == found_item["max_stack"]:

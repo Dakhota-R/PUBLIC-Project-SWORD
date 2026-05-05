@@ -12,23 +12,6 @@ func _process(delta: float) -> void:
 		
 func _ready() -> void:
 	add_to_group("Inventory")
-	
-func update_inventory():
-	for i in player_inventory.size():
-		var val = player_inventory[i]
-		if val:
-			var loaded_sprite : Resource;
-			var sprite_path : String;
-			var item_stacksize : int;
-			for item in items_data:
-				if int(item["Item_ID"]) == val.id:
-					item_stacksize = val.stacksize
-					sprite_path = item["Sprite_Path"]
-					loaded_sprite = load(sprite_path)
-			inventory_slots[i].get_child(1).get_child(0).texture = loaded_sprite
-			if item_stacksize > 1:
-				inventory_slots[i].get_child(2).get_child(0).text = str(item_stacksize)
 
 func toggle_inventory():
-	update_inventory()
 	self.visible = !self.visible
