@@ -16,12 +16,9 @@ func _process(delta: float) -> void:
 	
 	if self.visible:
 		if Input.is_action_just_released("scroll_wheel_down"):
-			print('hit')
-			if current_hover < 4:
-				current_hover += 1
+			current_hover = current_hover + 1 if current_hover < 4 else 0
 		if Input.is_action_just_pressed("scroll_wheel_up"):
-			if current_hover > 0:
-				current_hover -= 1
+			current_hover = current_hover - 1 if current_hover > 0 else 4
 		update_hover()
 		
 func _ready() -> void:
