@@ -17,12 +17,15 @@ func _ready() -> void:
 	add_to_group("InventorySlots")
 
 func set_inventory_slot():
+	ItemSprite.texture = null
+	# may need to eventually load all the textures for items in inventory once
+	for item in player.inventory:
+		if item["slot"] == inv_index:
+			ItemSprite.texture = load(items_data[item.id].Sprite_Path)
+			if item.stacksize > 1:
+				stack_label.text = str(item.stacksize)
 	# change to instead set the item to the slot value of the item
-	if len(player.inventory) >= inv_index + 1:
-		item = player.inventory[inv_index]
-		ItemSprite.texture = load(items_data[item.id].Sprite_Path)
-		if item.stacksize > 1:
-			stack_label.text = str(item.stacksize)
+
 
 func mouse_hover():
 	pass

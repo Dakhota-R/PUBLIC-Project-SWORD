@@ -43,7 +43,6 @@ func drop():
 	new_item.stackable = true
 	new_item.z_index = 1
 	new_item.id = 0
-	new_item.slot = 4
 	map_node.add_child(new_item)
 	
 

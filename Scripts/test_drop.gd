@@ -74,8 +74,45 @@ func add_to_inventory(found_item, new_item):
 	else:
 		print("no room")
 			
+func new_add_to_inventory(new_item):
+	# Might try refactoring later, but it works for now
+	# Check if there is any items in inventory
+	if !player.inventory:
+		new_item["slot"] = 0
+		player.inventory.append(new_item)
+		update_inventory()
+		self.queue_free()
+		return	
+	
+	# check used slots
+	var used_slots = []
+	for index in range(player.inventory.size()):
+		var item = player.inventory[index]
+		used_slots.append(item["slot"])
+	if player.inventory.size() < 15:
+		#check if item can stack
+		for index in range(player.inventory.size()):
+			var item = player.inventory[index]
+			if item["id"] == new_item["id"] && item["stacksize"] < item["max_stack"]:
+				item["stacksize"] += 1
+				update_inventory()
+				self.queue_free()
+				# function should end after first iteration
+				return
+			
+			#if inventory isnt full, find the first empty slot
+			# and apply that index to the slot of the item
+		for i in range(15):
+			if !used_slots.has(i):
+				new_item["slot"] = i
+				player.inventory.append(new_item)
+				update_inventory()
+				self.queue_free()
+				return
+
 
 func interact():
 	var new_item = create_item_dict()
-	var item_found = check_player_inventory(new_item)
-	add_to_inventory(item_found, new_item)
+	#var item_found = check_player_inventory(new_item)
+	#add_to_inventory(item_found, new_item)
+	new_add_to_inventory(new_item)
