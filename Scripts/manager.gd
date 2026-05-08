@@ -8,7 +8,6 @@ extends Node2D
 
 @onready var plant =preload("res://Scenes/Plant.tscn")
 
-
 var crops_csv_file = "res://Gamedata/CropData.csv"
 var items_csv_file = "res://Gamedata/ItemData.csv"
 
@@ -20,6 +19,11 @@ func _ready() -> void:
 	crops_data_array = load_csv_as_array(crops_csv_file)
 	items_data_array = load_csv_as_array(items_csv_file)
 	# get map and spawn node
+	# cant gret yet
+	var map_holder = get_tree().root.get_node("MainScene/Mapholder")
+	print(map_holder)
+	var first_map = load("res://Scenes/Map1.tscn")
+	
 	map_node = get_tree().root.get_node("MainScene/MapHolder").get_child(0)
 	spawn_node = get_tree().root.get_node("MainScene/MapHolder").get_child(1)
 

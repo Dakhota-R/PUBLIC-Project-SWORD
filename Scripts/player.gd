@@ -19,6 +19,10 @@ var direction = "down"
 
 var inventory_open = false
 var interact_object;
+var walk : bool;
+var is_moving = false
+
+#TODO: Add turning without moving
 
 func _ready() -> void:
 	add_to_group("Player")
@@ -26,18 +30,19 @@ func _ready() -> void:
 		obstacles.append(tile)
 	
 func _process(delta: float) -> void:
-	if Input.is_action_just_released("mouse_left") or Input.is_action_just_pressed("Interact"):
-		if $up.is_colliding() and direction == "up":
-			interact_object = $up.get_collider()
-		if $left.is_colliding() and direction == "left":
-			interact_object = $left.get_collider()
-		if $right.is_colliding() and direction == "right":
-			interact_object = $right.get_collider()
-		if $down.is_colliding() and direction == "down":
-			interact_object = $down.get_collider()
-		if interact_object:
-			interact_object.interact()
-		interact_object = null
+	if !inventory_open:
+		if Input.is_action_just_released("mouse_left") or Input.is_action_just_pressed("Interact"):
+			if $up.is_colliding() and direction == "up":
+				interact_object = $up.get_collider()
+			if $left.is_colliding() and direction == "left":
+				interact_object = $left.get_collider()
+			if $right.is_colliding() and direction == "right":
+				interact_object = $right.get_collider()
+			if $down.is_colliding() and direction == "down":
+				interact_object = $down.get_collider()
+			if interact_object:
+				interact_object.interact()
+			interact_object = null
 
 
 func _physics_process(delta: float) -> void:
@@ -45,6 +50,7 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.frame = 0
 		return
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
+		
 		if Input.is_action_pressed("ui_up"):
 			direction = "up"
 			if !$up.is_colliding():
@@ -56,7 +62,7 @@ func _physics_process(delta: float) -> void:
 			elif $up.is_colliding():
 				$AnimatedSprite2D.play("Moving Up")
 				$AnimatedSprite2D.frame = 0
-					
+
 		elif Input.is_action_pressed("ui_left"):
 			direction = "left"
 			if !$left.is_colliding():
@@ -70,7 +76,7 @@ func _physics_process(delta: float) -> void:
 				$AnimatedSprite2D.play("Moving Sideways")
 				$AnimatedSprite2D.flip_h = true
 				$AnimatedSprite2D.frame = 0
-				
+
 		elif Input.is_action_pressed("ui_down"):
 			direction = "down"
 			if !$down.is_colliding():
@@ -82,7 +88,7 @@ func _physics_process(delta: float) -> void:
 			elif $down.is_colliding():
 				$AnimatedSprite2D.play("Moving")
 				$AnimatedSprite2D.frame = 0
-				
+		
 		elif Input.is_action_pressed("ui_right"):
 			direction = "right"
 			if !$right.is_colliding():
@@ -98,10 +104,13 @@ func _physics_process(delta: float) -> void:
 				$AnimatedSprite2D.frame = 0
 		else:
 			$AnimatedSprite2D.frame = 0
-			pass
+			# need to find a way to delay this
+			# so i can turn without pausing
+			is_moving = false
 			
-		if Input.is_action_just_pressed("ui_test"):
-			_tile_test()
+		print(is_moving)
+		#if Input.is_action_just_pressed("ui_test"):
+			#_tile_test()
 		
 func _tile_test():
 	var position = Vector2i(self.position - Vector2(0,6))
@@ -120,6 +129,7 @@ func _check_can_move(input_position):
 	return true
 		
 func _move(dir: Vector2):
+	is_moving = true
 	if dir.x < 0:
 		$AnimatedSprite2D.flip_h = true
 		$AnimatedSprite2D.play("Moving Sideways")

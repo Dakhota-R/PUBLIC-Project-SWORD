@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://y7vkjshji6bx"]
+
+[ext_resource type="Texture2D" uid="uid://m7ub5xkeeec6" path="res://Assets/Sprites/test_slot.png" id="1_epyfi"]
+[ext_resource type="Script" uid="uid://b688vyjra5yjg" path="res://Scripts/selected_item.gd" id="1_jrgrg"]
+[ext_resource type="PackedScene" uid="uid://bbgmes8g5vypb" path="res://Scenes/StackSize.tscn" id="2_jrgrg"]
+
+[node name="SelectedItem" type="Control" unique_id=1448510349]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 425.0
+offset_top = 344.0
+offset_right = 425.0
+offset_bottom = 344.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jrgrg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1433594690]
+texture = ExtResource("1_epyfi")
+
+[node name="ItemContainer" type="CenterContainer" parent="." unique_id=1049134715]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="ItemSprite" type="Sprite2D" parent="ItemContainer" unique_id=1192006270]
+unique_name_in_owner = true
+position = Vector2(16, 16)
+
+[node name="StackSize" parent="." unique_id=1033240266 instance=ExtResource("2_jrgrg")]
+layout_mode = 0
+offset_left = -15.0
+offset_top = -9.0
+offset_right = -14.0
+offset_bottom = -9.0

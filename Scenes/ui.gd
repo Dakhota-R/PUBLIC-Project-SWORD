@@ -26,7 +26,22 @@ func _ready() -> void:
 	update_hover()
 
 func toggle_inventory():
-	self.visible = !self.visible
+	if self.visible == true:
+		close()
+	elif self.visible == false:
+		open()
+		
+func update_inventory():
+	for slot in inventory_slots:
+		slot.set_inventory_slot()
+	
+func open():
+	# update inventory on open
+	update_inventory()
+	self.visible = true
+	
+func close():
+	self.visible = false
 	
 func update_hover():
 	for i in range(inventory_slots.size()):

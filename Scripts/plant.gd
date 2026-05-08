@@ -42,7 +42,7 @@ func drop():
 	new_item.item_name = "Item 1"
 	new_item.stackable = true
 	new_item.z_index = 1
-	new_item.id = 0
+	new_item.id = randi() % 2
 	map_node.add_child(new_item)
 	
 

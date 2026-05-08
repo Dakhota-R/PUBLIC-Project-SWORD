@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b1wjwfe22uxbi" path="res://Scenes/InventorySlot.tscn" id="1_ersrd"]
 [ext_resource type="Script" uid="uid://b5ejwnvqin8ja" path="res://Scripts/inventory.gd" id="1_jbd0o"]
+[ext_resource type="PackedScene" uid="uid://y7vkjshji6bx" path="res://Scenes/selected_item.tscn" id="3_4v8qb"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=482491854]
 layer = 2
@@ -60,3 +61,10 @@ layout_mode = 2
 
 [node name="InventorySlot15" parent="Inventory Grid" unique_id=2042725746 instance=ExtResource("1_ersrd")]
 layout_mode = 2
+
+[node name="SelectedItem" parent="." unique_id=1448510349 instance=ExtResource("3_4v8qb")]
+unique_name_in_owner = true
+offset_left = 320.0
+offset_top = 239.0
+offset_right = 320.0
+offset_bottom = 239.0

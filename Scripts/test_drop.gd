@@ -50,31 +50,7 @@ func update_inventory():
 	for slot in inventory_slots:
 		slot.set_inventory_slot()
 			
-func add_to_inventory(found_item, new_item):
-	if len(player.inventory) < 15:
-		if found_item:
-			if !found_item["stackable"] || found_item["stacksize"] == found_item["max_stack"]:
-				var new_index = player.inventory.size()
-				new_item["slot"] = new_index
-				player.inventory.append(new_item)
-				update_inventory()
-				self.queue_free()
-			elif found_item["stacksize"] < found_item["max_stack"]:
-				found_item["stacksize"] += 1
-				update_inventory()
-				self.queue_free()
-			else:
-				print('no room')
-		elif !found_item:
-			var new_index = player.inventory.size()
-			new_item["slot"] = new_index
-			player.inventory.append(new_item)
-			update_inventory()
-			self.queue_free()
-	else:
-		print("no room")
-			
-func new_add_to_inventory(new_item):
+func add_to_inventory(new_item):
 	# Might try refactoring later, but it works for now
 	# Check if there is any items in inventory
 	if !player.inventory:
@@ -110,9 +86,6 @@ func new_add_to_inventory(new_item):
 				self.queue_free()
 				return
 
-
 func interact():
 	var new_item = create_item_dict()
-	#var item_found = check_player_inventory(new_item)
-	#add_to_inventory(item_found, new_item)
-	new_add_to_inventory(new_item)
+	add_to_inventory(new_item)
