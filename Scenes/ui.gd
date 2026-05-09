@@ -10,7 +10,7 @@ extends CanvasLayer
 
 @onready var current_hover : int = 0;
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_inventory"):
 		toggle_inventory()
 	

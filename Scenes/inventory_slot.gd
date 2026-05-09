@@ -10,10 +10,6 @@ extends Control
 @export var item : Dictionary;
 @export var hovered : bool;
 
-# consider using hovered to add selected item to a selection box
-
-var row_index : int;
-
 func _ready() -> void:	
 	add_to_group("InventorySlots")
 
@@ -22,22 +18,19 @@ func clear_inventory_slot():
 	item = {}
 	stack_label.text = ""
 	
-# The idea is for this to load the information from player inventory withouting needing
-# to be set from another script
 func set_inventory_slot():
 	clear_inventory_slot()
 	# may need to eventually load all the textures for items in inventory once
 	for inv_item in player.inventory:
 		if inv_item["slot"] == inv_index:
-			# this isnt working becouse the index will change
-			# need to pull based on slot
 			item = inv_item
-			print(inv_item)
 			ItemSprite.texture = load(items_data[inv_item.id].Sprite_Path)
 			if inv_item.stacksize > 1:
 				stack_label.text = str(inv_item.stacksize)
-	# change to instead set the item to the slot value of the item
-
 
 func mouse_hover():
 	pass
+
+# Inventory needs to be cleared each time its set 
+# in order for any empty slots to have textures and data removed
+# THIS IS IMPORTANT TO REMEMBER ALWAYS

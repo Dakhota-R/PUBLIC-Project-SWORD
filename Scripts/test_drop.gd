@@ -47,12 +47,10 @@ func check_player_inventory(new_item: Dictionary):
 				return false
 	
 func update_inventory():
-	for slot in inventory_slots:
-		slot.set_inventory_slot()
+	for inv_slot in inventory_slots:
+		inv_slot.set_inventory_slot()
 			
 func add_to_inventory(new_item):
-	# Might try refactoring later, but it works for now
-	# Check if there is any items in inventory
 	if !player.inventory:
 		new_item["slot"] = 0
 		player.inventory.append(new_item)
@@ -60,7 +58,6 @@ func add_to_inventory(new_item):
 		self.queue_free()
 		return	
 	
-	# check used slots
 	var used_slots = []
 	for index in range(player.inventory.size()):
 		var item = player.inventory[index]
@@ -73,11 +70,9 @@ func add_to_inventory(new_item):
 				item["stacksize"] += 1
 				update_inventory()
 				self.queue_free()
-				# function should end after first iteration
 				return
-			
-			#if inventory isnt full, find the first empty slot
-			# and apply that index to the slot of the item
+		#if inventory isnt full, find the first empty slot
+		# and apply that index to the slot of the item
 		for i in range(15):
 			if !used_slots.has(i):
 				new_item["slot"] = i

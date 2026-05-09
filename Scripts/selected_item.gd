@@ -12,7 +12,6 @@ func clear_selected_slot():
 	ItemSprite.texture = null
 	StackLabel.text = ""
 
-#lmao, change this to just reflect slot 15
 func update_selected_slot():
 	clear_selected_slot()
 	for inv_item in player.inventory:
@@ -21,5 +20,3 @@ func update_selected_slot():
 			item = inv_item
 			if item.stacksize > 1:
 				StackLabel.text = str(item.stacksize)
-	# for item in player inventory if itemslot = 15 set item data
-	#ItemSprite.texture = load(items_data[item.id].Sprite_Path)

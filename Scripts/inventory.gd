@@ -20,13 +20,15 @@ var current_hover : int;
 
 #TODO: Make hotbar update on close when replacing selected item
 
-func _process(delta: float) -> void:
+func _ready() -> void:
+	add_to_group("Inventory")
+	update_hover()
+	
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_inventory"):
 		toggle_inventory()
 	
 	if self.visible:
-		# consider changing so that when using directional inputs
-		# it wraps around instead of continuing through the entire inventoryw
 		if Input.is_action_just_pressed("ui_up"):
 			current_hover = current_hover - 5 if current_hover > 4 else current_hover + 10
 		elif Input.is_action_just_pressed("ui_down"):
@@ -52,12 +54,6 @@ func _process(delta: float) -> void:
 		elif Input.is_action_just_pressed("Interact"):
 			select_item()
 		update_hover()
-		
-
-		
-func _ready() -> void:
-	add_to_group("Inventory")
-	update_hover()
 
 func toggle_inventory():
 	if self.visible:
@@ -74,7 +70,6 @@ func update_selected_slot():
 
 func update_hover():
 	for i in range(inventory_slots.size()):
-		var slot = inventory_slots[i] # unused, will leave in for now
 		if i != current_hover:
 			inventory_slots[i].get_child(0).texture = background_sprite
 			inventory_slots[i].hovered = false
@@ -82,7 +77,6 @@ func update_hover():
 			inventory_slots[i].get_child(0).texture = hovered_background_sprite
 			inventory_slots[i].hovered = true
 			
-	
 func select_item():
 	selected_item = selected_item_slot.item
 	var temp_index : int;
@@ -95,6 +89,7 @@ func select_item():
 	update_selected_slot()
 	
 func replace_selected_item():
+	# Check if there is an item to swap with, then swap it
 	if selected_item_slot.item:
 		var used_slots = []
 		for item in player_inventory:
@@ -109,12 +104,10 @@ func open_inventory():
 	player.inventory_open = true
 	
 func close_inventory():
-	# if selected slot contains item
-	# first empty slot becomes selected slot
+	# update when closing inventory
 	replace_selected_item()
 	update_inventory()
 	update_selected_slot()	
-	
 	self.visible = false
 	player.inventory_open = false
 	

@@ -20,9 +20,9 @@ func _ready() -> void:
 	items_data_array = load_csv_as_array(items_csv_file)
 	# get map and spawn node
 	# cant gret yet
-	var map_holder = get_tree().root.get_node("MainScene/Mapholder")
+	var map_holder = get_tree().root.get_node("MainScene/MapHolder")
 	print(map_holder)
-	var first_map = load("res://Scenes/Map1.tscn")
+	#var first_map = load("res://Scenes/Map1.tscn")
 	
 	map_node = get_tree().root.get_node("MainScene/MapHolder").get_child(0)
 	spawn_node = get_tree().root.get_node("MainScene/MapHolder").get_child(1)
@@ -35,7 +35,7 @@ func load_tiles(map_node, spawn_node):
 	spawn_cells = spawn_node.get_used_cells()
 	
 	for cell in spawn_cells:
-		var data = spawn_node.get_cell_tile_data(cell).get_custom_data("spawn_object")
+		#var data = spawn_node.get_cell_tile_data(cell).get_custom_data("spawn_object")
 		print(spawn_cells)
 		
 	
